@@ -1,6 +1,6 @@
 # Gears.Data.MsSql
 
-Microsoft SQL Server provider for Gears.Data, built on Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer`).
+Microsoft SQL Server provider for Gears.Framework, built on Entity Framework Core (`Microsoft.EntityFrameworkCore.SqlServer`).
 
 ## Usage
 
@@ -9,7 +9,7 @@ Derive a data source and a provider for your record interface:
 ```csharp
 public class CustomerDb : MsSqlDataSource<CustomerDb, ICustomerRecord>
 {
-    public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger<CustomerDb> logger)
+    public CustomerDb(DatabaseSettings settings, DbContextOptions options, ILogger logger)
         : base(settings, options, logger) { }
 }
 
@@ -32,9 +32,9 @@ services.UseMsSqlDataSource<ICustomerRecord>(s => s
 services.UseMsSqlDataSource<ICustomerRecord>(configuration, "Customers");
 ```
 
-`UseSqlServer` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging, interceptors or other `DbContextOptionsBuilder` configuration. See the Gears.Data.Core README for every setting.
+`UseSqlServer` is applied for you with the settings' connection string, `ExecutionTimeout` (command timeout), `MaxBatchSize` and `Migrations.Assembly`. Pass a final `options => ...` argument to add logging, interceptors or other `DbContextOptionsBuilder` configuration. See the [Gears.Framework data guide](https://github.com/TernaryTech-io/Gears.Framework/blob/main/docs/gears-data.md) for every setting.
 
-`ICustomerRecord` is your record interface (extending `IRecord`). Concrete record types implementing it are discovered and mapped automatically from the `Db*` attributes in Gears.Data.Core when `AutoConfigure` is on.
+`ICustomerRecord` is your record interface (extending `IRecord`). Concrete record types implementing it are discovered and mapped automatically from the `Db*` attributes in Gears.Framework when `AutoConfigure` is on.
 
 ## Mapping
 
@@ -61,12 +61,12 @@ public string Email { get; set; }
 
 For early development, `MsSqlScriptGenerator.SqlTableGenerator` generates CREATE and ALTER TABLE scripts straight from the attributes. `GenerateCreateOrAlterScript<T>(connection)` inspects the live table and emits whichever is needed.
 
-## Part of Gears.Data
+## Part of Gears.Framework
 
-This library is one piece of [Gears.Data](https://github.com/TernaryTech-io/Gears.Data), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
+This library is one piece of [Gears.Framework](https://github.com/TernaryTech-io/Gears.Framework), a framework that simplifies working with data from multiple sources (files, databases and APIs) behind one CRUD-style API (`Fetch`, `Insert`, `Update`, `Upsert`, `Delete`, `AsQueryable`) with attribute-driven auto-configuration.
 
-Targets `net9.0` and `net10.0`. Early and actively evolving; APIs may change.
+Targets `net10.0`. Early and actively evolving; APIs may change.
 
 ## License
 
-See [LICENSE](LICENSE).
+See [LICENSE](https://github.com/TernaryTech-io/Gears.Data.MsSql/blob/main/LICENSE).
